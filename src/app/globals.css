@@ -2,7 +2,17 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2c2c2c;
+  --golden-brown: #b8860b;
+  --golden-brown-dark: #9a7209;
+  --golden-brown-light: #d4af37;
+  
+  /* Editable colors from Sanity - defaults can be overridden */
+  --color-primary-button: #b8860b;
+  --color-primary-button-hover: #9a7209;
+  --color-text-primary: #2c2c2c;
+  --color-text-secondary: #6b7280;
+  --color-background-custom: #ffffff;
 }
 
 @theme inline {
@@ -12,15 +22,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--color-background-custom, var(--background));
+  color: var(--color-text-primary, var(--foreground));
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Button hover effects using data attributes */
+.give-button:hover {
+  opacity: 0.9;
+}
+
+.give-button[data-hover-color]:hover {
+  background-color: var(--hover-color) !important;
+}
+
+/* Dynamically set hover color from data attribute */
+.give-button[data-button-color][data-hover-color] {
+  transition: background-color 0.2s ease;
+}
+
+.link-button:hover {
+  color: var(--color-primary-button-hover) !important;
 }
